@@ -127,4 +127,24 @@ describe("Incorporator", () => {
       }
     })
   })
+
+  it("does not pollute the object prototype via __proto__", () => {
+    incorporate({}, JSON.parse('{"__proto__": {"polluted": "yes"}}'))
+
+    expect({}.polluted).toBeUndefined()
+  })
+
+  it("does not pollute the object prototype via a nested __proto__", () => {
+    incorporate({nested: {}}, JSON.parse('{"nested": {"__proto__": {"polluted": "yes"}}}'))
+
+    expect({}.polluted).toBeUndefined()
+  })
+
+  it("skips constructor and prototype keys", () => {
+    const result = incorporate({}, JSON.parse('{"constructor": {"prototype": {"polluted": "yes"}}, "prototype": {"polluted": "yes"}}'))
+
+    expect({}.polluted).toBeUndefined()
+    expect(Object.prototype.hasOwnProperty.call(result, "constructor")).toBe(false)
+    expect(Object.prototype.hasOwnProperty.call(result, "prototype")).toBe(false)
+  })
 })
