@@ -48,6 +48,11 @@ export default class Incorporator {
 
   mergeObjectsInto = (mergeInto, object) => {
     for (const key in object) {
+      // Skip prototype-pollution vectors: JSON.parse creates "__proto__" as an
+      // ordinary own key, and "constructor"/"prototype" can reach Object.prototype
+      // through nested merges.
+      if (key === "__proto__" || key === "constructor" || key === "prototype") continue
+
       const value = object[key]
 
       if (key in mergeInto) {
