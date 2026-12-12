@@ -63,3 +63,9 @@ console.log(mergedOjbect)
   mode: "lovelyPeople"
 }
 ```
+
+### Merge behavior and security
+
+`incorporate` deep-merges plain objects and merges array values into the existing array (or replaces them with `replaceArrayIfExists(true)`), cloning nested values.
+
+Keys named `__proto__`, `constructor` and `prototype` are skipped during the merge, so merging untrusted input (for example a parsed JSON request body) cannot pollute `Object.prototype`. This guard shipped in version 1.0.6; versions 1.0.5 and earlier are vulnerable to prototype pollution (CWE-1321) when they merge attacker-controlled objects.
