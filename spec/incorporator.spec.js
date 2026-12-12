@@ -1,7 +1,7 @@
 import Incorporator, {incorporate} from "../src/index.js"
 
 describe("Incorporator", () => {
-  it("replaces array values if the option is given", () => {
+  it("merges array values into the existing array", () => {
     const object1 = {
       testValues: ["Kasper", "Christina"]
     }
@@ -15,7 +15,7 @@ describe("Incorporator", () => {
     expect(result).toEqual({testValues: ["Kasper", "Christina", "Storm", "Lisa", "Karl"]})
   })
 
-  it("replaces array values if the option is given", () => {
+  it("replaces array values when replaceArrayIfExists is enabled", () => {
     const object1 = {
       testValues: ["Kasper", "Christina"]
     }
